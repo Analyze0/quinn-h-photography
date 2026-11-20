@@ -1,14 +1,14 @@
-let imgs = 23;
+let imgs = 31;
 let img = 1;
 
 document.getElementById('rightButton').onclick = function(e){
     document.getElementById('leftButton').style.display = 'block';
-    if(img < 23) {
+    if(img < 31) {
         img = img+1;
-        document.getElementById('imageCounter').innerHTML = img+"/23";
+        document.getElementById('imageCounter').innerHTML = img+"/31";
         document.getElementById('img').src = "images/" + img + ".jpg";
         updateTitle(img);
-        if(img==23) {
+        if(img==31) {
             document.getElementById('rightButton').style.display = 'none';
         }
     } else {
@@ -20,7 +20,7 @@ document.getElementById('leftButton').onclick = function(e){
     document.getElementById('rightButton').style.display = 'block';
     if(img > 1) {
         img = img-1;
-        document.getElementById('imageCounter').innerHTML = img+"/23";
+        document.getElementById('imageCounter').innerHTML = img+"/31";
         document.getElementById('img').src = "images/" + img + ".jpg";
         updateTitle(img);
         if(img==1) {
@@ -56,7 +56,15 @@ function updateTitle(e) {
         20: "Graffiti",
         21: "Control Panel",
         22: "Bathroom",
-        23: "Set From 12 Monkeys in Switch House"
+        23: "Set From 12 Monkeys in Switch House",
+        24: "Turbine Hall Facing South at Sunset",
+        25: "Boiler",
+        26: "Exterior at Sunset",
+        27: "M - Boiler Hall",
+        28: "Control Panel in Boiler Hall",
+        29: "View of Turbine Hall roof from above Boiler Hall",
+        30: "Coal Elevator",
+        31: "Boiler Hall Control Panel"
     };
 
     desc = descriptions[e] ?? desc;

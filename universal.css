@@ -26,15 +26,11 @@
     top: 50%;
     transform: translateY(-50%);
     right: 20px;
-    background: #121212;
-    border-radius: 100%;
-    width: 70px;
-    height: 70px;
     z-index: 10;
     color: white;
-    opacity: 0.8;
+    mix-blend-mode: difference;
     cursor: pointer;
-    font-size: 50px;
+    font-size: 80px;
     font-weight: bold;
 }
 .right-button span {
@@ -46,18 +42,36 @@
     top: 50%;
     transform: translateY(-50%);
     left: 270px;
-    background: #121212;
     border-radius: 100%;
     width: 70px;
     height: 70px;
     z-index: 10;
     color: white;
-    opacity: 0.8;
+    mix-blend-mode: difference;
     cursor: pointer;
-    font-size: 50px;
+    font-size: 80px;
     font-weight: bold;
 }
 .left-button span {
     margin-left: 20px;
     transform: translateY(10px);
+}
+
+.name {
+    font-weight: bold;
+}
+
+.img-description {
+    position: fixed;
+    bottom: 20px;
+    left: calc(50%);
+    transform: translateX(calc(-50% + 125px));
+    width: 50%;
+    background: #121212;
+    color: white;
+    opacity: 0.8;
+    text-align: center;
+    padding: 20px;
+    font-size: 18px;
+    font-style: italic;
 }

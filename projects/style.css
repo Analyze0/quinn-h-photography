@@ -53,6 +53,7 @@ a {
 }
 
 div.gallery {
+  height: 250px;
   user-select: none;
   color: white;
   background: #121212;
