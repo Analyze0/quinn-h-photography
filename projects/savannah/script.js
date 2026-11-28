@@ -20,7 +20,7 @@ const photoDescriptions = {
   '13.jpg': 'Patient Beds - Hospital',
 };
 
-const images = Array.from({ length: 13 }, (_, index) => `${index + 1}.jpg`);
+const images = Array.from({ length: 20 }, (_, index) => `${index + 1}.jpg`);
 for (let index = images.length - 1; index > 0; index--) {
   const randomIndex = Math.floor(Math.random() * (index + 1));
   [images[index], images[randomIndex]] = [images[randomIndex], images[index]];
