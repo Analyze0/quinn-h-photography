@@ -20,7 +20,7 @@ document.getElementById('leftButton').onclick = function(e){
     document.getElementById('rightButton').style.display = 'block';
     if(img > 1) {
         img = img-1;
-        document.getElementById('imageCounter').innerHTML = img+"8";
+        document.getElementById('imageCounter').innerHTML = img+"/8";
         document.getElementById('img').src = "images/" + img + ".jpg";
         updateTitle(img);
         if(img==1) {
