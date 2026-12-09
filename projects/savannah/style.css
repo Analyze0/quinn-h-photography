@@ -172,3 +172,22 @@ main {
 .sidebar a:hover {
     background: #222;
 }
+
+.right-button {
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.left-button button {
+    transform: translateX(-250px);
+}
+
+button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 36px;
+    cursor: pointer;
+}

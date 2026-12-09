@@ -18,13 +18,69 @@ const photoDescriptions = {
   '11.jpg': 'Operating Room - Hospital',
   '12.jpg': 'Autoclave in Operating Room - Hospital',
   '13.jpg': 'Patient Beds - Hospital',
+  '14.jpg': 'Radio Room',
+  '15.jpg': 'Bridge',
+  '16.jpg': 'Cafe',
+  '17.jpg': 'Cabin',
+  '18.jpg': 'Steam Turbines',
+  '19.jpg': 'Barber Shop'
 };
 
-const images = Array.from({ length: 20 }, (_, index) => `${index + 1}.jpg`);
+const images = Array.from({ length: 13 }, (_, index) => `${index + 1}.jpg`);
 for (let index = images.length - 1; index > 0; index--) {
   const randomIndex = Math.floor(Math.random() * (index + 1));
   [images[index], images[randomIndex]] = [images[randomIndex], images[index]];
 }
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !overlay.hidden) {
+    closePreview();
+  } else if (event.key === 'ArrowRight' && !overlay.hidden) {
+    const nextIndex = (currentIndex + 1) % images.length;
+    const nextImage = gallery.querySelector(`img[src="images/${encodeURIComponent(images[nextIndex])}"]`);
+    if (nextImage) {
+      const description = photoDescriptions[images[nextIndex]] || '';
+      showPreview(nextImage, description);
+      currentIndex = nextIndex;
+    }
+  } else if (event.key === 'ArrowLeft' && !overlay.hidden) {
+    const prevIndex = (currentIndex - 1 + images.length) % images.length;
+    const prevImage = gallery.querySelector(`img[src="images/${encodeURIComponent(images[prevIndex])}"]`);
+    if (prevImage) {
+      const description = photoDescriptions[images[prevIndex]] || '';
+      showPreview(prevImage, description);
+      currentIndex = prevIndex;
+    }
+  }
+});
+
+document.getElementById('right-button').addEventListener('click', () => {
+  if (!overlay.hidden) {
+    const nextIndex = (currentIndex + 1) % images.length;
+    const nextImage = gallery.querySelector(`img[src="images/${encodeURIComponent(images[nextIndex])}"]`);
+    if (nextImage) {
+      const description = photoDescriptions[images[nextIndex]] || '';
+      showPreview(nextImage, description);
+      currentIndex = nextIndex;
+    }
+  }
+});
+
+document.getElementById('left-button').addEventListener('click', () => {
+  if (!overlay.hidden) {
+    const prevIndex = (currentIndex - 1 + images.length) % images.length;
+    const prevImage = gallery.querySelector(`img[src="images/${encodeURIComponent(images[prevIndex])}"]`);
+    if (prevImage) {
+      const description = photoDescriptions[images[prevIndex]] || '';
+      showPreview(prevImage, description);
+      currentIndex = prevIndex;
+    }
+  }
+});
+
+
+let randomImages = images.slice(0, 19);
+
 let currentIndex = 0;
 let loading = false;
 const batchSize = 9;
@@ -34,6 +90,7 @@ function closePreview() {
   previewImg.src = '';
   previewCaption.textContent = '';
   previewCaption.hidden = true;
+  
 }
 
 function showPreview(image, description) {
